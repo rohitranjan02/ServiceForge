@@ -10,8 +10,10 @@ Decisions made while building Feature 1 that later features may need to retrieve
 
 **Where it lives in code:** `backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java`, `TRAVEL_BUFFER_MINUTES` constant.
 
-## Decision: overlap detection compares exact start times, not intervals
+## Decision: bookings conflict when their reserved windows overlap
 
-**What was decided (and should probably be reconsidered):** the current overlap check in `bookJob(...)` rejects a new booking only if its start time exactly matches an existing booking's start time. It does not check whether the two time ranges genuinely overlap.
+**What was decided:** a booking reserves the interval from its start time through 45 minutes after its end time. Two bookings for the same technician conflict when these reserved windows overlap. The interval boundaries are half-open, so a new booking may start exactly when the preceding booking's 45-minute travel buffer ends.
 
-**Why it matters:** this is a live bug, not a design choice anyone defended. It means two jobs with different-but-overlapping start times for the same technician are both silently accepted. Anything that assumes "a technician's booked slots never overlap" is currently assuming something the code doesn't guarantee.
+**Why it matters:** this prevents overlapping work and preserves the travel time needed between jobs. Anything that assumes a technician's schedule has no conflicting bookings can rely on the same rule.
+
+**Where it lives in code:** `TechnicianAvailabilityService.bookJob(...)` checks the reserved windows before saving a job.
