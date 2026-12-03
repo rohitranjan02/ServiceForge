@@ -4,7 +4,7 @@
 
 Reserve parts for an existing scheduled job without overselling inventory. Two users competing for the last P-100 unit must produce exactly one successful reservation. Plan availability, reservation, release, job notes, and confirmation without changing technician scheduling or its 45-minute travel buffer. No calendar rebuild, low-stock alerts, database, or external service is included.
 
-This delivery plan complements the separate [Feature 2 specification](pipeline/features/feature-2-part-reservations-requirements.md) and [earlier ADR](architecture/adr-feature2.md); it does not merge feature specifications. Its new critic and notes controls require human approval and reconciliation with those documents before build.
+This delivery plan complements the separate [Feature 2 specification](../pipeline/features/feature-2-part-reservations-requirements.md) and [earlier ADR](adr-feature2.md); it does not merge feature specifications. Its new critic and notes controls require human approval and reconciliation with those documents before build.
 
 ## Decision
 
