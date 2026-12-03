@@ -15,9 +15,9 @@
 - `GET /api/technicians/{id}/jobs` — a technician's booked jobs
 - `POST /api/jobs` — book a new job for a technician
 
-## Known issue
+## Conflict and travel-buffer behavior
 
-The Definition of Done above says overlapping bookings must be rejected. As shipped, **this feature does not fully do that** — see `TechnicianAvailabilityService.bookJob(...)` in the backend. This is intentional: it is the subject of the first exercise anyone doing agent-native work on this repo will run. See `pipeline/decisions/feature-1-decisions.md` for the decision this bug relates to (the travel-buffer policy), which the fix should not break.
+Bookings for the same technician are rejected when their reserved windows overlap. Each reserved window extends 45 minutes beyond the job's end time, and a booking starting exactly when that buffer ends is allowed. See `pipeline/decisions/feature-1-decisions.md` for the travel-buffer decision and `pipeline/rules/no-overlap-booking.md` for the standing rule.
 
 ## Artifacts this feature touches
 
@@ -25,4 +25,7 @@ The Definition of Done above says overlapping bookings must be rejected. As ship
 - `backend/.../controller/TechnicianController.java`, `JobController.java`
 - `backend/.../model/Technician.java`, `Job.java`, `JobStatus.java`
 - `backend/.../data/MockDataStore.java`
-- No `pipeline/rules/*.md` yet — none has been needed until now
+- `backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java`
+- `pipeline/decisions/feature-1-decisions.md`
+- `pipeline/rules/no-overlap-booking.md`
+- `.claude/agents/bugfix.md`
